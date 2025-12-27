@@ -1,0 +1,10 @@
+dokumen 1
+https://docs.google.com/document/d/16WQ-qL8PN3g0HIKCU6XNizWZCc7FvLdUIDxh492KWBI/edit?tab=t.0
+
+dokumen 2
+https://docs.google.com/document/d/1nX-v12CAWOqFl2oDQaKoo34k9W1MhHApwDTAxUC0WmM/edit?tab=t.0
+
+unit test
+https://docs.google.com/document/d/1HiLd8noDVytWs7PDUzCJ9Z2dftLaZAWhTrIgYIvLrXs/edit?tab=t.0
+
+https://console.cloudinary.com/app/c-b1c11188cfeb99e9dd487e9efb4bee/home/dashboard

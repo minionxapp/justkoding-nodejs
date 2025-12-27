@@ -1,0 +1,93 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  //untuk mejalankan prisma studiao baru di pake
+}
+
+model User {
+  id             Int        @id @default(autoincrement())
+  fullname       String     @db.VarChar(255)
+  email          String     @unique @db.VarChar(255)
+  username       String     @unique @db.VarChar(255)
+  password       String     @db.VarChar(255)
+  bio            String?    @db.Text
+  image          String?    @db.VarChar(255)
+  imageId        String?    @db.VarChar(255)
+  followingCount Int        @default(0) @db.Integer
+  postCount      Int        @default(0) @db.Integer
+  createAt       DateTime   @default(now())
+  comments       Comment[]
+  posts          Post[]
+  bookmarks      Bookmark[]
+  followers      Follow[]   @relation("Followers")
+  following      Follow[]   @relation("Followings")
+  likes          Likes[]
+  follows        Follow[]
+}
+
+model Post {
+  id           Int        @id @default(autoincrement())
+  image        String     @db.VarChar(255)
+  imageId      String     @db.VarChar(255)
+  caption      String     @db.Text
+  commentCount Int        @default(0) @db.Integer
+  likeCount    Int        @default(0) @db.Integer
+  createAt     DateTime   @default(now())
+  comments     Comment[]
+  //relasi ke tbl use
+  userId       Int
+  user         User       @relation(fields: [userId], references: [id])
+  bookmarks    Bookmark[]
+  likes        Likes[]
+}
+
+model Comment {
+  id       Int      @id @default(autoincrement())
+  userId   Int
+  user     User     @relation(fields: [userId], references: [id])
+  postId   Int
+  post     Post     @relation(fields: [postId], references: [id])
+  createAt DateTime @default(now())
+}
+
+model Bookmark {
+  userId   Int
+  user     User     @relation(fields: [userId], references: [id])
+  postId   Int
+  post     Post     @relation(fields: [postId], references: [id])
+  createAt DateTime @default(now())
+
+  @@id([userId, postId])
+}
+
+model Follow {
+  followerId  Int
+  follower    User     @relation("Followers", fields: [followerId], references: [id])
+  followingId Int
+  following   User     @relation("Followings", fields: [followingId], references: [id])
+  createAt    DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id])
+  userId      Int
+
+  @@id([followerId, followingId])
+}
+
+model Likes {
+  userId Int
+  user   User @relation(fields: [userId], references: [id])
+  postId Int
+  post   Post @relation(fields: [postId], references: [id])
+
+  @@id([userId, postId])
+}
